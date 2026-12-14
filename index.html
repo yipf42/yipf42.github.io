@@ -591,8 +591,21 @@
     const GOLD = '#ecd09a';
     const SERIF = '"Cormorant Garamond", Georgia, serif';
     const MONO = '"IBM Plex Mono", monospace';
-    const ZODIAC = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
-    const SIGNS = ['白羊', '金牛', '双子', '巨蟹', '狮子', '处女', '天秤', '天蝎', '射手', '摩羯', '水瓶', '双鱼'];
+    // Engraving paths are centered on the origin in dial units, independent of system fonts.
+    const ZODIAC = [
+      ['白羊', 'M0 6 V0 C0 -3.4 -1.8 -5.5 -4.1 -5.5 C-6.3 -5.5 -7 -2.8 -5.5 -1.7 M0 0 C0 -3.4 1.8 -5.5 4.1 -5.5 C6.3 -5.5 7 -2.8 5.5 -1.7'],
+      ['金牛', 'M-5.7 -6 C-4 -6 -3.5 -1.25 0 -1.25 C3.5 -1.25 4 -6 5.7 -6 M3.6 2.35 A3.6 3.6 0 1 1 -3.6 2.35 A3.6 3.6 0 1 1 3.6 2.35 Z'],
+      ['双子', 'M-5.5 -5.5 Q0 -3.5 5.5 -5.5 M-5.5 5.5 Q0 3.5 5.5 5.5 M-2.5 -4.7 V4.7 M2.5 -4.7 V4.7'],
+      ['巨蟹', 'M-6 -1.2 C-6 -4.9 .9 -7 5.4 -4.5 M-6 -1.2 A2.2 2.2 0 1 0 -1.6 -1.2 A2.2 2.2 0 1 0 -6 -1.2 Z M6 1.2 C6 4.9 -.9 7 -5.4 4.5 M6 1.2 A2.2 2.2 0 1 0 1.6 1.2 A2.2 2.2 0 1 0 6 1.2 Z'],
+      ['狮子', 'M-1.7 2.5 A2.4 2.4 0 1 1 -6.5 2.5 A2.4 2.4 0 1 1 -1.7 2.5 Z M-1.7 2.5 C-1.7 .5 -4.2 -1 -3.4 -3.3 C-2.4 -7.4 5 -7.2 4.9 -2.5 C4.9 0 2.1 2.9 2.9 4.6 C3.6 6.2 5.7 5.9 6.4 4.3'],
+      ['处女', 'M-7 -5.8 Q-5.5 -5.8 -5.5 -3.5 V4 M-5.5 -3.6 C-5.5 -6.6 -1.8 -6.6 -1.8 -3.6 V4 M-1.8 -3.6 C-1.8 -6.6 1.8 -6.6 1.8 -3.6 V.7 C1.8 4.4 4.3 5.9 6.8 5.9 M.9 6 C3.3 4.7 6.5 2.4 6.5 -.3 C6.5 -3.4 3.2 -3.6 1.8 -.5'],
+      ['天秤', 'M-6.5 1.6 H-2.5 C-5.3 -1 -3.4 -5.3 0 -5.3 C3.4 -5.3 5.3 -1 2.5 1.6 H6.5 M-6.5 5.3 H6.5'],
+      ['天蝎', 'M-7 -5.8 Q-5.5 -5.8 -5.5 -3.5 V4 M-5.5 -3.6 C-5.5 -6.6 -1.8 -6.6 -1.8 -3.6 V4 M-1.8 -3.6 C-1.8 -6.6 1.8 -6.6 1.8 -3.6 V3.4 C1.8 6.2 4.7 6.5 7 4 M4.5 3.9 L7 4 L6.8 6.3'],
+      ['射手', 'M-5.5 5.5 L5.5 -5.5 M-.4 -5.5 H5.5 V.4 M-4.8 -.2 L.2 4.8'],
+      ['摩羯', 'M-7 -5.5 C-5.1 -5.5 -4 -3.6 -4 .8 V2 M-4 -.7 C-4 -3.8 -2.7 -5.6 -.8 -5.6 C1.1 -5.6 1.5 -3.8 1.5 -1.6 V2.4 C1.5 4.5 2.5 5.5 4.6 5.5 C7.5 5.5 8 1.5 5.2 .9 C2.9 .4 1.5 2.1 .3 3.8 C-1 5.8 -2.6 6.4 -4 5.9'],
+      ['水瓶', 'M-7 -1 L-3.5 -4.1 L0 -1 L3.5 -4.1 L7 -1 M-7 4 L-3.5 .9 L0 4 L3.5 .9 L7 4'],
+      ['双鱼', 'M-5.5 -5.8 C-1.6 -3 -1.6 3 -5.5 5.8 M5.5 -5.8 C1.6 -3 1.6 3 5.5 5.8 M-6.5 0 H6.5']
+    ].map(([name, path]) => ({ name, path: new Path2D(path) }));
     const ROMAN = ['XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII',
       'XXIV', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
     const zoneCoordinates = new Map(document.getElementById('zone-coordinates').textContent.trim().split('\n').flatMap(row => {
@@ -999,10 +1012,19 @@
         line(ctx, tick.x + dx * inner, tick.y + dy * inner, tick.x + dx * 9, tick.y + dy * 9,
           major ? '#ccaa75' : '#b692635e', major ? .95 : .65);
       }
-      ZODIAC.forEach((glyph, index) => {
+      ctx.save();
+      ctx.strokeStyle = '#f6d8a2';
+      ctx.lineWidth = 1.35;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ZODIAC.forEach(({ path }, index) => {
         const sign = position(index * 30 + 15);
-        label(ctx, glyph, sign.x, sign.y, '15px "DejaVu Sans", "Arial Unicode MS", serif', '#f6d8a2');
+        ctx.save();
+        ctx.translate(sign.x, sign.y);
+        ctx.stroke(path);
+        ctx.restore();
       });
+      ctx.restore();
     }
 
     function sunMedallion(ctx, x, y) {
@@ -1224,7 +1246,7 @@
         }
         if (newLocalMinute) {
           moon = lunarPhase(milliseconds);
-          const sign = SIGNS[Math.floor(wrap(sun.longitude, 360) / 30)];
+          const { name: sign } = ZODIAC[Math.floor(wrap(sun.longitude, 360) / 30)];
           ui['watch-zodiac'].setAttribute('aria-label', `黄道十二宫环，太阳位于${sign}宫`);
           ui['watch-hands'].setAttribute('aria-label', `太阳针和月球针。${moon.name}，月龄 ${moon.age.toFixed(1)} 天，亮面 ${Math.round(moon.illumination * 100)}%`);
           localMinute = minute;
